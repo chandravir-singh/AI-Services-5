@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Leadership Dynamics | Building AI-Driven Managers & Entrepreneurs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-color: #1f2937;
+            --light-text: #6b7280;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Buttons */
+        .cta-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .cta-button.primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .cta-button.secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .cta-button.small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .cta-button.large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0;
+        }
+
+        .ai-icon {
+            font-size: 1.8rem;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover, .navbar a.active {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 5rem;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--light-text);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .pulse-animation {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background-color: rgba(59, 130, 246, 0.2);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.7;
+            }
+            70% {
+                transform: scale(1.1);
+                opacity: 0.3;
+            }
+            100% {
+                transform: scale(0.8);
+                opacity: 0.7;
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--light-text);
+            margin-bottom: 1.5rem;
+        }
+
+        .learn-more {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* AI Demo Section */
+        .ai-demo {
+            padding: 5rem 0;
+            background-color: var(--card-bg);
+        }
+
+        .chatbot-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .chatbot-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chatbot-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            background-color: var(--success-color);
+            border-radius: 50%;
+            margin-left: auto;
+        }
+
+        .chatbot-messages {
+            height: 400px;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background-color: #f8fafc;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            max-width: 80%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1rem;
+        }
+
+        .message.bot {
+            background-color: white;
+            border-bottom-left-radius: 0.2rem;
+            margin-right: auto;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .message.user {
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 0.2rem;
+            margin-left: auto;
+        }
+
+        .sample-questions {
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .sample-questions p {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        .sample-question {
+            background-color: #e0e7ff;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-align: left;
+        }
+
+        .sample-question:hover {
+            background-color: #c7d2fe;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1rem 1.5rem;
+            background-color: white;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .chatbot-input input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .chatbot-input button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            width: 50px;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .chatbot-input button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .quote::before, .quote::after {
+            content: '"';
+            font-size: 2rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 0;
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1f2937;
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-about .logo h3 {
+            color: white;
+            margin-bottom: 0;
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+        }
+
+        .footer-links h4, .footer-contact h4, .footer-newsletter h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: none;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero .container {
+                flex-direction: column;
+            }
+            
+            .hero-content, .hero-image {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                display: none;
+            }
+        
+            .mobile-menu {
+                display: block;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="ai-icon">🤖</span>
+                <h1>AI Leadership Dynamics</h1>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#tools">AI Tools</a></li>
+                    <li><a href="#stories">Success Stories</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="cta-button small" id="assessment-btn">Free Assessment</button>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Empowering the Next Generation of <span>AI-Driven Business Leaders</span></h1>
+                <p>Transform your management and entrepreneurial skills with cutting-edge AI integration and data-driven decision making.</p>
+                <div class="hero-buttons">
+                    <button class="cta-button primary">Start Your AI Leadership Journey</button>
+                    <button class="cta-button secondary">
+                        <i class="fas fa-play"></i> Watch Demo
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="pulse-animation"></div>
+                <div style="background-color: #e0e7ff; width: 100%; height: 300px; border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
+                    <p style="color: var(--primary-color); font-weight: bold;">AI Leadership Visualization</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Transform Your Leadership With AI</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>AI Leadership Assessment</h3>
+                    <p>Evaluate your current capabilities with our AI-powered assessment tool and get personalized insights.</p>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Personalized AI Coaching</h3>
+                    <p>24/7 AI executive coach tailored to your specific business challenges and leadership style.</p>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Decision Intelligence</h3>
+                    <p>AI-powered analytics to enhance your business decision making with predictive insights.</p>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3>Entrepreneurial AI Toolkit</h3>
+                    <p>Curated AI tools for every stage of business growth from ideation to scaling.</p>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section class="ai-demo" id="demo">
+        <div class="container">
+            <h2 class="section-title">Experience Our AI Leadership Assistant</h2>
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <div class="chatbot-avatar">AI</div>
+                    <h3>Leadership Coach</h3>
+                    <div class="status-indicator"></div>
+                </div>
+                <div class="chatbot-messages" id="chatbot-messages">
+                    <div class="message bot">
+                        <p>Hello! I'm your AI Leadership Assistant. How can I help you develop your management or entrepreneurial skills today?</p>
+                    </div>
+                </div>
+                <div class="sample-questions">
+                    <p>Try asking:</p>
+                    <button class="sample-question">How would AI approach team motivation?</button>
+                    <button class="sample-question">What entrepreneurial opportunities exist in tech?</button>
+                    <button class="sample-question">Show me an AI solution for decision making</button>
+                </div>
+                <div class="chatbot-input">
+                    <input type="text" placeholder="Ask me anything about AI leadership..." id="user-input">
+                    <button id="send-message"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="features" id="services" style="background-color: #f0f4ff;">
+        <div class="container">
+            <h2 class="section-title">Our AI Leadership Services</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>AI Leadership Certification</h3>
+                    <p>12-week intensive training program covering AI integration, data-driven decision making, and future-proof leadership strategies.</p>
+                    <div style="margin-top: 1.5rem;">
+                        <span style="font-size: 1.5rem; font-weight: bold;">$1,499</span>
+                        <span style="color: var(--light-text);">/ program</span>
+                    </div>
+                    <button class="cta-button primary" style="width: 100%; margin-top: 1rem;">Enroll Now</button>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Entrepreneurial AI Accelerator</h3>
+                    <p>For startups and small businesses looking to leverage AI for growth, innovation, and competitive advantage.</p>
+                    <div style="margin-top: 1.5rem;">
+                        <span style="font-size: 1.5rem; font-weight: bold;">$299</span>
+                        <span style="color: var(--light-text);">/ month</span>
+                    </div>
+                    <button class="cta-button primary" style="width: 100%; margin-top: 1rem;">Start Free Trial</button>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Corporate AI Transformation</h3>
+                    <p>Enterprise solutions for leadership teams to implement AI-driven management across your organization.</p>
+                    <div style="margin-top: 1.5rem;">
+                        <span style="font-size: 1.5rem; font-weight: bold;">Custom</span>
+                        <span style="color: var(--light-text);"> pricing</span>
+                    </div>
+                    <button class="cta-button primary" style="width: 100%; margin-top: 1rem;">Request Consultation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="stories">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <div class="quote">"The AI leadership tools helped me double my team's productivity while reducing my managerial workload by 40%."</div>
+                    <div class="author">
+                        <div style="width: 60px; height: 60px; background-color: #c7d2fe; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-color); font-weight: bold;">SK</div>
+                        <div class="author-info">
+                            <h4>Sarah K.</h4>
+                            <p>CEO, TechStart Inc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Tools Section -->
+    <section class="ai-demo" id="tools">
+        <div class="container">
+            <h2 class="section-title">Featured AI Leadership Tools</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="feature-card">
+                    <h3><i class="fas fa-comments" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Meeting Intelligence</h3>
+                    <p>AI that evaluates your meeting effectiveness, participation, and outcomes to improve collaboration.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-users" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Team Dynamics Optimizer</h3>
+                    <p>Analyzes communication patterns and suggests improvements for better team performance.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-lightbulb" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Opportunity Finder</h3>
+                    <p>Scans emerging trends and market data to identify new business opportunities for entrepreneurs.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-chess" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Decision Simulator</h3>
+                    <p>Run "what-if" scenarios with AI projections to test strategies before implementation.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="cta-button primary large">Explore All AI Tools</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Leadership with AI?</h2>
+            <p>Join thousands of managers and entrepreneurs who are leveraging AI to build better businesses.</p>
+            <button class="cta-button primary large">Get Started Now</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo">
+                        <span class="ai-icon">🤖</span>
+                        <h3>AI Leadership Dynamics</h3>
+                    </div>
+                    <p>Building the next generation of AI-driven managers and entrepreneurs through cutting-edge technology and proven leadership principles.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#tools">AI Tools</a></li>
+                        <li><a href="#stories">Success Stories</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@aileadership.com</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> San Francisco, CA</li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>AI Leadership Insights</h4>
+                    <p>Subscribe to our weekly newsletter for the latest in AI-driven leadership.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AI Leadership Dynamics. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu');
+            const navbar = document.querySelector('.navbar');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navbar.style.display = navbar.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (window.innerWidth <= 768) {
+                            navbar.style.display = 'none';
+                        }
+                    }
+                });
+            });
+            
+            // Chatbot functionality
+            const chatbotMessages = document.getElementById('chatbot-messages');
+            const userInput = document.getElementById('user-input');
+            const sendButton = document.getElementById('send-message');
+            const sampleQuestions = document.querySelectorAll('.sample-question');
+            
+            // Sample responses
+            const botResponses = {
+                "how would ai approach team motivation": "AI can analyze individual team member performance data, communication patterns, and feedback to recommend personalized motivation strategies. This might include tailored recognition programs, optimal challenge levels, or even suggesting the best communication approaches for each team member.",
+                "what entrepreneurial opportunities exist in tech": "Current AI-driven entrepreneurial opportunities in tech include: 1) AI-powered vertical SaaS solutions, 2) Ethical AI consulting services, 3) Niche AI training data providers, 4) AI-enhanced cybersecurity, and 5) AI-powered personal productivity tools. The key is identifying specific pain points that AI can uniquely solve.",
+                "show me an ai solution for decision making": "Our Decision Intelligence Platform combines predictive analytics, scenario modeling, and risk assessment to provide data-driven recommendations. For example, when facing a strategic decision, the AI analyzes historical data, market trends, and similar past decisions to forecast outcomes and suggest optimal paths with confidence percentages.",
+                "default": "I'm an AI Leadership Assistant trained to help with management and entrepreneurial challenges. Could you clarify or ask about a specific leadership situation you're facing? I can provide AI-driven insights and strategies."
+            };
+            
+            // Add message to chat
+            function addMessage(text, isUser) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(isUser ? 'user' : 'bot');
+                
+                const messageContent = document.createElement('p');
+                messageContent.textContent = text;
+                
+                messageDiv.appendChild(messageContent);
+                chatbotMessages.appendChild(messageDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            
+            // Process user input
+            function processInput() {
+                const text = userInput.value.trim().toLowerCase();
+                if (text === '') return;
+                
+                addMessage(text, true);
+                userInput.value = '';
+                
+                // Simulate thinking delay
+                setTimeout(() => {
+                    let response = botResponses.default;
+                    
+                    for (const key in botResponses) {
+                        if (text.includes(key)) {
+                            response = botResponses[key];
+                            break;
+                        }
+                    }
+                    
+                    addMessage(response, false);
+                }, 1000);
+            }
+            
+            // Event listeners
+            sendButton.addEventListener('click', processInput);
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    processInput();
+                }
+            });
+            
+            sampleQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    userInput.value = this.textContent;
+                    processInput();
+                });
+            });
+            
+            // Assessment button
+            document.getElementById('assessment-btn').addEventListener('click', function() {
+                addMessage("Starting AI Leadership Assessment...", false);
+                setTimeout(() => {
+                    addMessage("This would initiate our comprehensive leadership evaluation that analyzes your decision-making patterns, communication style, and strategic thinking through a series of questions and scenarios.", false);
+                }, 1500);
+            });
+            
+            // Simple testimonial slider
+            const testimonials = document.querySelectorAll('.testimonial');
+            let currentTestimonial = 0;
+            
+            function showTestimonial(index) {
+                testimonials.forEach(testimonial => {
+                    testimonial.classList.remove('active');
+                });
+                
+                testimonials[index].classList.add('active');
+            }
+            
+            // Auto-rotate testimonials
+            setInterval(() => {
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                showTestimonial(currentTestimonial);
+            }, 5000);
+            
+            // Initialize
+            showTestimonial(0);
+        });
+    </script>
+</body>
+</html>
